@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Smart Task Analyzer</h1>
+            <p class="subtitle">Intelligent task prioritization based on multiple factors</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>📝 Add Tasks</h2>
+                
+                <!-- Strategy Selector -->
+                <div class="strategy-selector">
+                    <label for="strategy">Priority Strategy:</label>
+                    <select id="strategy" class="strategy-dropdown">
+                        <option value="smart_balance">Smart Balance (Recommended)</option>
+                        <option value="fastest_wins">Fastest Wins</option>
+                        <option value="high_impact">High Impact</option>
+                        <option value="deadline_driven">Deadline Driven</option>
+                    </select>
+                    <div class="strategy-info" id="strategyInfo"></div>
+                </div>
+
+                <!-- Tab Navigation -->
+                <div class="tab-navigation">
+                    <button class="tab-btn active" data-tab="form">Single Task</button>
+                    <button class="tab-btn" data-tab="bulk">Bulk Import (JSON)</button>
+                </div>
+
+                <!-- Form Input Tab -->
+                <div class="tab-content active" id="formTab">
+                    <form id="taskForm">
+                        <div class="form-group">
+                            <label for="taskTitle">Task Title *</label>
+                            <input type="text" id="taskTitle" required placeholder="e.g., Fix login bug">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dueDate">Due Date *</label>
+                                <input type="date" id="dueDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="estimatedHours">Estimated Hours *</label>
+                                <input type="number" id="estimatedHours" min="0.1" step="0.5" required placeholder="2.5">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="importance">Importance (1-10) *</label>
+                                <input type="number" id="importance" min="1" max="10" required placeholder="8">
+                                <small>1 = Low, 10 = Critical</small>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dependencies">Dependencies (comma-separated IDs)</label>
+                                <input type="text" id="dependencies" placeholder="1, 2, 3">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-add">➕ Add Task</button>
+                    </form>
+
+                    <!-- Current Tasks List -->
+                    <div class="current-tasks" id="currentTasksList">
+                        <h3>Current Tasks (<span id="taskCount">0</span>)</h3>
+                        <div id="tasksList"></div>
+                    </div>
+                </div>
+
+                <!-- Bulk Import Tab -->
+                <div class="tab-content" id="bulkTab">
+                    <div class="form-group">
+                        <label for="bulkInput">Paste JSON Array of Tasks</label>
+                        <textarea id="bulkInput" rows="12" placeholder='[
+  {
+    "title": "Fix login bug",
+    "due_date": "2025-11-30",
+    "estimated_hours": 3,
+    "importance": 8,
+    "dependencies": []
+  }
+]'></textarea>
+                        <small>Format: Array of task objects with required fields</small>
+                    </div>
+                    <button id="importBulk" class="btn btn-primary">📥 Import Tasks</button>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button id="analyzeBtn" class="btn btn-primary" disabled>
+                        🔍 Analyze Tasks
+                    </button>
+                    <button id="suggestBtn" class="btn btn-secondary" disabled>
+                        💡 Get Top 3 Suggestions
+                    </button>
+                    <button id="clearBtn" class="btn btn-danger">
+                        🗑️ Clear All
+                    </button>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section class="output-section">
+                <h2>📊 Analysis Results</h2>
+                
+                <!-- Loading State -->
+                <div id="loadingState" class="loading-state" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing tasks...</p>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="error-state" style="display: none;">
+                    <p class="error-message"></p>
+                </div>
+
+                <!-- Results Container -->
+                <div id="resultsContainer" style="display: none;">
+                    <!-- Warnings -->
+                    <div id="warningsContainer" style="display: none;">
+                        <div class="warnings-box">
+                            <h3>⚠️ Warnings</h3>
+                            <ul id="warningsList"></ul>
+                        </div>
+                    </div>
+
+                    <!-- Summary Stats -->
+                    <div id="summaryStats" class="summary-stats"></div>
+
+                    <!-- Tasks Display -->
+                    <div id="tasksDisplay"></div>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">📋</div>
+                    <h3>No Analysis Yet</h3>
+                    <p>Add some tasks and click "Analyze Tasks" to see intelligent prioritization</p>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            <p>Built for Singularium Software Development Internship • 2025</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
